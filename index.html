@@ -3,40 +3,368 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>InfHub</title>
+  <title>Portal — Live GitHub Pages &amp; Links</title>
+  <meta name="description" content="Portal: A structured, responsive hub tracking live GitHub Pages, projects, and social channels.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  
-  <div class="container">
-    <h1 class="title">InfHub</h1>
-    
-      <a href="https://lopdabop.github.io/UnfilteredReality/" class="infhub-btn" target="_blank">UnfilteredReality<br><small>Website</small></a>
-      <a href="https://lopdabop.github.io/ProjectDocs/" class="infhub-btn" target="_blank">ProjectDocs<br><small>Website</small></a>
-      <a href="https://lopdabop.github.io/LVAscended/" class="infhub-btn" target="_blank">LVAscended<br><small>Website</small></a>
-      <a href="https://lopdabop.github.io/EpicProducts/" class="infhub-btn" target="_blank">EpicProducts<br><small>Website</small></a>
-      <a href="https://www.youtube.com/c/LopDaBop" class="infhub-btn" target="_blank">YT LopDaBop<br><small>YouTube</small></a>
-      <a href="https://www.youtube.com/c/UnfilteredReality" class="infhub-btn" target="_blank">YT Unfiltered Reality<br><small>YouTube</small></a>
-      <a href="https://example1.com" class="infhub-btn" target="_blank">Website 1</a>
-      <a href="https://example2.com" class="infhub-btn" target="_blank">Website 2</a>
-      <a href="https://example3.com" class="infhub-btn" target="_blank">Website 3</a>
-      <a href="https://example4.com" class="infhub-btn" target="_blank">Website 4</a>
-      <a href="https://example5.com" class="infhub-btn" target="_blank">Website 5</a>
-      <a href="https://example6.com" class="infhub-btn" target="_blank">Website 6</a>
-      <a href="https://example7.com" class="infhub-btn" target="_blank">Website 7</a>
-      <a href="https://example8.com" class="infhub-btn" target="_blank">Website 8</a>
-      <a href="https://example9.com" class="infhub-btn" target="_blank">Website 9</a>
-      <a href="https://example10.com" class="infhub-btn" target="_blank">Website 10</a>
-      <a href="https://example11.com" class="infhub-btn" target="_blank">Website 11</a>
-      <a href="https://example12.com" class="infhub-btn" target="_blank">Website 12</a>
-      <a href="https://example13.com" class="infhub-btn" target="_blank">Website 13</a>
-      <a href="https://example14.com" class="infhub-btn" target="_blank">Website 14</a>
-      <a href="https://example15.com" class="infhub-btn" target="_blank">Website 15</a>
-      <a href="https://example16.com" class="infhub-btn" target="_blank">Website 16</a>
-      <a href="https://example17.com" class="infhub-btn" target="_blank">Website 17</a>
-      <a href="https://example18.com" class="infhub-btn" target="_blank">Website 18</a>
+  <!-- Ambient animated background -->
+  <div class="bg-canvas" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="bg-orb bg-orb--violet"></div>
+    <div class="bg-orb bg-orb--cyan"></div>
+    <div class="bg-orb bg-orb--emerald"></div>
+  </div>
+
+  <div class="page-shell">
+    <header class="hub-header">
+      <div class="brand-row">
+        <div class="brand-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M3.6 9h16.8"></path>
+            <path d="M3.6 15h16.8"></path>
+            <path d="M12 3a14 14 0 0 1 0 18"></path>
+            <path d="M12 3a14 14 0 0 0 0 18"></path>
+          </svg>
+        </div>
+        <div>
+          <h1 class="title">Portal</h1>
+          <p class="subtitle">Live GitHub Pages, projects &amp; channels in one place</p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <label class="search-box" aria-label="Filter links">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <input id="searchInput" type="search" placeholder="Search links..." autocomplete="off">
+          <kbd class="kbd-hint" aria-hidden="true">/</kbd>
+        </label>
+
+        <button id="openAddModalBtn" class="add-btn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14"></path>
+            <path d="M5 12h14"></path>
+          </svg>
+          <span>Add Link</span>
+        </button>
+      </div>
+
+      <nav class="filter-bar" aria-label="Filter by category">
+        <button class="filter-pill is-active" type="button" data-filter="all">
+          All <span class="pill-count" data-count="all">0</span>
+        </button>
+        <button class="filter-pill" type="button" data-filter="website">
+          Websites <span class="pill-count" data-count="website">0</span>
+        </button>
+        <button class="filter-pill" type="button" data-filter="youtube">
+          YouTube <span class="pill-count" data-count="youtube">0</span>
+        </button>
+        <button class="filter-pill" type="button" data-filter="instagram">
+          Instagram <span class="pill-count" data-count="instagram">0</span>
+        </button>
+        <button class="filter-pill" type="button" data-filter="custom">
+          Custom <span class="pill-count" data-count="custom">0</span>
+        </button>
+      </nav>
+    </header>
+
+    <main class="hub-main" id="hubMain">
+      <section class="hub-section" data-section="website">
+        <div class="section-head">
+          <h2 class="section-title">Websites &amp; GitHub Pages</h2>
+          <span class="section-meta">Live &amp; upcoming projects</span>
+        </div>
+        <div class="card-grid" id="websiteGrid">
+          <a href="https://lopdabop.github.io/UnfilteredReality/" class="hub-card" data-category="website" data-title="UnfilteredReality" target="_blank" rel="noopener noreferrer">
+            <div class="card-glow" aria-hidden="true"></div>
+            <div class="card-top">
+              <span class="card-icon card-icon--violet" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                </svg>
+              </span>
+              <span class="card-tag">Website</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">UnfilteredReality</h3>
+              <p class="card-url">lopdabop.github.io/UnfilteredReality</p>
+            </div>
+            <span class="card-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 17 17 7"></path>
+                <path d="M7 7h10v10"></path>
+              </svg>
+            </span>
+          </a>
+
+          <a href="https://lopdabop.github.io/ProjectDocs/" class="hub-card" data-category="website" data-title="ProjectDocs" target="_blank" rel="noopener noreferrer">
+            <div class="card-glow" aria-hidden="true"></div>
+            <div class="card-top">
+              <span class="card-icon card-icon--cyan" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="16" y1="13" x2="8" y2="13"></line>
+                  <line x1="16" y1="17" x2="8" y2="17"></line>
+                </svg>
+              </span>
+              <span class="card-tag">Website</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">ProjectDocs</h3>
+              <p class="card-url">lopdabop.github.io/ProjectDocs</p>
+            </div>
+            <span class="card-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 17 17 7"></path>
+                <path d="M7 7h10v10"></path>
+              </svg>
+            </span>
+          </a>
+
+          <a href="https://lopdabop.github.io/LVAscended/" class="hub-card" data-category="website" data-title="LVAscended" target="_blank" rel="noopener noreferrer">
+            <div class="card-glow" aria-hidden="true"></div>
+            <div class="card-top">
+              <span class="card-icon card-icon--emerald" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path>
+                  <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path>
+                  <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path>
+                  <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path>
+                </svg>
+              </span>
+              <span class="card-tag">Website</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">LVAscended</h3>
+              <p class="card-url">lopdabop.github.io/LVAscended</p>
+            </div>
+            <span class="card-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 17 17 7"></path>
+                <path d="M7 7h10v10"></path>
+              </svg>
+            </span>
+          </a>
+
+          <a href="https://lopdabop.github.io/EpicProducts/" class="hub-card" data-category="website" data-title="EpicProducts" target="_blank" rel="noopener noreferrer">
+            <div class="card-glow" aria-hidden="true"></div>
+            <div class="card-top">
+              <span class="card-icon card-icon--indigo" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+                  <path d="M3 6h18"></path>
+                  <path d="M16 10a4 4 0 0 1-8 0"></path>
+                </svg>
+              </span>
+              <span class="card-tag">Website</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">EpicProducts</h3>
+              <p class="card-url">lopdabop.github.io/EpicProducts</p>
+            </div>
+            <span class="card-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 17 17 7"></path>
+                <path d="M7 7h10v10"></path>
+              </svg>
+            </span>
+          </a>
+
+          <a href="https://lopdabop.github.io/Album1/" class="hub-card" data-category="website" data-title="Album1 music album" target="_blank" rel="noopener noreferrer">
+            <div class="card-glow" aria-hidden="true"></div>
+            <div class="card-top">
+              <span class="card-icon card-icon--violet" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 18V5l12-2v13"></path>
+                  <circle cx="6" cy="18" r="3"></circle>
+                  <circle cx="18" cy="16" r="3"></circle>
+                </svg>
+              </span>
+              <span class="card-tag">Website</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Album1</h3>
+              <p class="card-url">lopdabop.github.io/Album1</p>
+            </div>
+            <span class="card-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 17 17 7"></path>
+                <path d="M7 7h10v10"></path>
+              </svg>
+            </span>
+          </a>
+        </div>
+      </section>
+
+      <section class="hub-section" data-section="youtube">
+        <div class="section-head">
+          <h2 class="section-title">YouTube Channels</h2>
+          <span class="section-meta">Video &amp; media</span>
+        </div>
+        <div class="card-grid" id="youtubeGrid">
+          <a href="https://www.youtube.com/c/LopDaBop" class="hub-card" data-category="youtube" data-title="YT LopDaBop" target="_blank" rel="noopener noreferrer">
+            <div class="card-glow" aria-hidden="true"></div>
+            <div class="card-top">
+              <span class="card-icon card-icon--rose" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"></path>
+                  <path d="m10 15 5-3-5-3v6Z"></path>
+                </svg>
+              </span>
+              <span class="card-tag card-tag--rose">YouTube</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">LopDaBop</h3>
+              <p class="card-url">youtube.com/c/LopDaBop</p>
+            </div>
+            <span class="card-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 17 17 7"></path>
+                <path d="M7 7h10v10"></path>
+              </svg>
+            </span>
+          </a>
+
+          <a href="https://www.youtube.com/c/UnfilteredReality" class="hub-card" data-category="youtube" data-title="YT Unfiltered Reality" target="_blank" rel="noopener noreferrer">
+            <div class="card-glow" aria-hidden="true"></div>
+            <div class="card-top">
+              <span class="card-icon card-icon--rose" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"></path>
+                  <path d="m10 15 5-3-5-3v6Z"></path>
+                </svg>
+              </span>
+              <span class="card-tag card-tag--rose">YouTube</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Unfiltered Reality</h3>
+              <p class="card-url">youtube.com/c/UnfilteredReality</p>
+            </div>
+            <span class="card-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 17 17 7"></path>
+                <path d="M7 7h10v10"></path>
+              </svg>
+            </span>
+          </a>
+        </div>
+      </section>
+
+      <section class="hub-section" data-section="instagram">
+        <div class="section-head">
+          <h2 class="section-title">Instagram</h2>
+          <span class="section-meta">Calisthenics &amp; study</span>
+        </div>
+        <div class="card-grid" id="instagramGrid">
+          <a href="https://www.instagram.com/polxgone/" class="hub-card" data-category="instagram" data-title="polxgone calisthenics instagram" target="_blank" rel="noopener noreferrer">
+            <div class="card-glow" aria-hidden="true"></div>
+            <div class="card-top">
+              <span class="card-icon card-icon--amber" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+                </svg>
+              </span>
+              <span class="card-tag card-tag--amber">Instagram</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">@polxgone</h3>
+              <p class="card-url">instagram.com/polxgone</p>
+            </div>
+            <span class="card-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 17 17 7"></path>
+                <path d="M7 7h10v10"></path>
+              </svg>
+            </span>
+          </a>
+
+          <a href="https://www.instagram.com/studxgone/" class="hub-card" data-category="instagram" data-title="studxgone study instagram" target="_blank" rel="noopener noreferrer">
+            <div class="card-glow" aria-hidden="true"></div>
+            <div class="card-top">
+              <span class="card-icon card-icon--amber" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+                </svg>
+              </span>
+              <span class="card-tag card-tag--amber">Instagram</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">@studxgone</h3>
+              <p class="card-url">instagram.com/studxgone</p>
+            </div>
+            <span class="card-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 17 17 7"></path>
+                <path d="M7 7h10v10"></path>
+              </svg>
+            </span>
+          </a>
+        </div>
+      </section>
+
+      <section class="hub-section is-hidden" data-section="custom" id="customSection">
+        <div class="section-head">
+          <h2 class="section-title">Custom Links</h2>
+          <span class="section-meta">Saved in this browser</span>
+        </div>
+        <div class="card-grid" id="customGrid"></div>
+      </section>
+
+      <div class="empty-state is-hidden" id="emptyState" role="status">
+        <p class="empty-title">No matching links found</p>
+        <p class="empty-desc">Try a different search term or switch categories.</p>
+        <button class="reset-btn" id="resetFiltersBtn" type="button">Reset filters</button>
+      </div>
+    </main>
+
+    <footer class="hub-footer">
+      <span>Portal &middot; Live GitHub Pages &amp; Links</span>
+      <a href="https://github.com/LopDaBop" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
+    </footer>
+  </div>
+
+  <!-- Add custom link modal -->
+  <div class="modal-backdrop is-hidden" id="addModal" role="dialog" aria-modal="true" aria-labelledby="addModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="addModalTitle">Add Custom Link</h2>
+        <button class="icon-close" id="closeModalBtn" type="button" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <form id="addLinkForm" class="modal-form">
+        <label class="field">
+          <span>Title</span>
+          <input id="linkTitleInput" type="text" placeholder="e.g. GitHub Profile" maxlength="40" required>
+        </label>
+        <label class="field">
+          <span>URL</span>
+          <input id="linkUrlInput" type="url" placeholder="https://example.com" required>
+        </label>
+        <p class="form-error is-hidden" id="formError"></p>
+        <div class="modal-actions">
+          <button class="btn-secondary" id="cancelModalBtn" type="button">Cancel</button>
+          <button class="btn-primary" type="submit">Save Link</button>
+        </div>
+      </form>
     </div>
   </div>
+
   <script src="main.js"></script>
 </body>
 </html>

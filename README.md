@@ -1,17 +1,14 @@
-# InfHub
+# Portal
 
-A visually stunning, animated web hub with links to your favorite websites.
+A clean, responsive, animated web hub for tracking live GitHub Pages, projects, and social channels across desktop, tablet, and mobile devices.
 
 ## Features
-- Animated title and buttons
-- Responsive grid layout
-- Vibrant gradients and hover effects
-- Easy to customize your links
+- Structured glassmorphic card grid for **Websites & GitHub Pages**, **YouTube Channels**, **Instagram**, and **Custom Links**
+- Instant search (`/` shortcut) and category filtering (`All`, `Websites`, `YouTube`, `Instagram`, `Custom`)
+- Browser-local custom links (`localStorage`) via the **Add Link** modal
+- Smooth ambient background orbs, cursor spotlight glow, click ripple effects, and `prefers-reduced-motion` support
+- Fully responsive layout across mobile, tablet, and desktop viewports
 
 ## Usage
-1. Open `index.html` in your browser.
-2. Replace the placeholder links in the HTML with your own URLs.
-
----
-
-Made with ❤️ and CSS wizardry.
+1. Open `index.html` in your browser or deploy with GitHub Pages.
+2. Add or edit permanent cards directly in `index.html`.
