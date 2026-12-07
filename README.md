@@ -1,17 +1,14 @@
 # InfHub
 
-A visually stunning, animated web hub with links to your favorite websites.
+A clean, responsive, animated web hub for launching your favorite websites, documentation, and channels across desktop, tablet, and mobile devices.
 
 ## Features
-- Animated title and buttons
-- Responsive grid layout
-- Vibrant gradients and hover effects
-- Easy to customize your links
+- Structured glassmorphic card grid for **Websites & Projects**, **YouTube Channels**, and **Custom Links**
+- Instant search (`/` shortcut) and category filtering (`All`, `Websites`, `YouTube`, `Custom`)
+- Add and remove custom links saved locally in your browser (`localStorage`)
+- Smooth ambient background orbs, cursor spotlight glow, click ripple effects, and `prefers-reduced-motion` support
+- Fully responsive layout across mobile, tablet, and desktop viewports
 
 ## Usage
-1. Open `index.html` in your browser.
-2. Replace the placeholder links in the HTML with your own URLs.
-
----
-
-Made with ❤️ and CSS wizardry.
+1. Open `index.html` in your browser or deploy with GitHub Pages.
+2. Edit the default cards in `index.html` or use the **Add Link** button in the UI to save custom links.
