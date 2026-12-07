@@ -465,6 +465,12 @@ body {
   border: 1px solid rgba(244, 63, 94, 0.36);
 }
 
+.card-icon--amber {
+  color: #fed7aa;
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(236, 72, 153, 0.22));
+  border: 1px solid rgba(251, 146, 60, 0.38);
+}
+
 .card-tag {
   font-size: 0.74rem;
   font-weight: 600;
@@ -480,6 +486,12 @@ body {
   color: #fecdd3;
   background: rgba(244, 63, 94, 0.14);
   border-color: rgba(244, 63, 94, 0.28);
+}
+
+.card-tag--amber {
+  color: #fed7aa;
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(251, 146, 60, 0.3);
 }
 
 .card-tag--emerald {

@@ -1,5 +1,5 @@
 (() => {
-  const STORAGE_KEY = 'infhub_custom_links_v1';
+  const STORAGE_KEY = 'portal_custom_links_v1';
 
   const searchInput = document.getElementById('searchInput');
   const filterPills = Array.from(document.querySelectorAll('.filter-pill'));
@@ -146,6 +146,7 @@
       all: cards.length,
       website: 0,
       youtube: 0,
+      instagram: 0,
       custom: 0,
     };
 
