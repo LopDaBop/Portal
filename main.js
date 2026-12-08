@@ -145,6 +145,7 @@
     const counts = {
       all: cards.length,
       website: 0,
+      project: 0,
       youtube: 0,
       instagram: 0,
       custom: 0,
